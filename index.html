@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholesterol, explained</title>
+<meta name="description" content="A clear, calm guide to cholesterol: LDL, HDL, triglycerides, plaque, myths, and practical steps for heart health.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141413; --surface:#30302e; --primary:#c96442; --link:#d97757;
+  --text:#b0aea5; --head:#faf9f5; --line:rgba(255,255,255,.08);
+  --ok:#8fbf8a; --warn:#e3b45f; --bad:#e8786a;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--head);font-weight:500;line-height:1.2;margin:0}
+p{margin:0 0 1.1em}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{color:var(--head)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--head);padding:8px 14px;border-radius:8px;font-family:var(--sans);z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.measure{max-width:66ch}
+.num{font-family:var(--mono)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(20,20,19,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px}
+.brand{font-family:var(--serif);color:var(--head);font-size:1.1rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;padding:8px 12px;border-radius:8px;font:500 .9rem/1 var(--sans);color:var(--text);text-decoration:none;white-space:nowrap}
+.nav ul a:hover{color:var(--head);background:rgba(255,255,255,.05)}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.75rem,3.4vw,2.35rem);margin-bottom:20px}
+section h3{font-size:1.2rem;margin-bottom:8px}
+.lede{font-size:1.2rem;color:#c9c7bd}
+.btn{display:inline-block;font:600 .95rem/1 var(--sans);padding:14px 22px;border-radius:999px;text-decoration:none;transition:background .2s,border-color .2s}
+.btn.primary{background:var(--primary);color:var(--bg)}
+.btn.primary:hover{background:var(--link);color:var(--bg)}
+.btn.ghost{color:var(--head);border:1px solid rgba(255,255,255,.2)}
+.btn.ghost:hover{border-color:var(--link);color:var(--head)}
+
+/* hero */
+.hero{padding:112px 0 96px;border-top:0}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);letter-spacing:-.015em;max-width:17em;margin-bottom:28px}
+.hero .lede{max-width:44ch;margin-bottom:36px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* lipoproteins */
+.rows{margin-top:36px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(150px,1fr) 2.4fr minmax(190px,1fr);gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row p{margin:0}
+.row .name{font-family:var(--serif);color:var(--head);font-size:1.3rem;line-height:1.3}
+.row .name small{display:block;font:400 .85rem/1.5 var(--sans);color:var(--text);margin-top:4px}
+.ranges{font-family:var(--mono);font-size:.82rem;line-height:1.9;color:var(--text)}
+.ranges b{font-weight:500;color:var(--head)}
+.note{font:400 .9rem/1.6 var(--sans);margin-top:20px;max-width:70ch}
+
+/* plaque */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+figure{margin:0}
+.arteries{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arteries svg{width:100%;height:auto;display:block}
+figcaption{font:400 .85rem/1.5 var(--sans);text-align:center;margin-top:6px}
+figcaption.cap-main{text-align:left;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.stages{margin:28px 0 0;padding-left:0;list-style:none;border-left:2px solid var(--primary)}
+.stages li{padding:0 0 18px 20px}
+.stages li:last-child{padding-bottom:0}
+.stages strong{color:var(--head);font-weight:500}
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.risk ul{margin:12px 0 0;padding-left:1.1em}
+.risk li{margin-bottom:6px}
+.risk li::marker{color:var(--primary)}
+
+/* checker */
+.checker{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.checker>div{padding:36px}
+.controls{border-right:1px solid var(--line)}
+.field+.field{margin-top:32px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font:500 .95rem/1.4 var(--sans);color:var(--head);margin-bottom:14px}
+.field output{font-family:var(--mono);font-size:1.15rem;color:var(--head)}
+.field output span{font-size:.8rem;color:var(--text);margin-left:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.16);margin:8px 0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--primary);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--primary);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--primary)}
+input[type=range]::-moz-range-track{background:transparent}
+.scale{display:flex;justify-content:space-between;font:400 .75rem/1 var(--mono);margin-top:4px}
+.result{background:rgba(0,0,0,.14)}
+[data-s=ok]{--c:var(--ok)} [data-s=warn]{--c:var(--warn)} [data-s=bad]{--c:var(--bad)}
+.ratio-label{font:500 .9rem/1.4 var(--sans);color:var(--head)}
+.ratio-value{font-family:var(--mono);font-size:clamp(2.8rem,6vw,3.8rem);line-height:1.1;color:var(--head);margin:4px 0 10px}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 .9rem/1 var(--sans);color:var(--c);border:1px solid var(--c);padding:8px 14px;border-radius:999px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.bar{position:relative;display:flex;height:10px;border-radius:5px;overflow:hidden;margin:28px 0 6px}
+.bar i{display:block;height:100%}
+.bar i:nth-child(1){flex:2.5;background:var(--ok);opacity:.7}
+.bar i:nth-child(2){flex:1.5;background:var(--warn);opacity:.7}
+.bar i:nth-child(3){flex:5;background:var(--bad);opacity:.7}
+.track{position:relative;height:0}
+.pin{position:absolute;top:-24px;width:4px;height:18px;margin-left:-2px;background:var(--head);border-radius:2px;transition:left .15s}
+.bar-labels{display:flex;font:400 .72rem/1 var(--mono);margin-bottom:24px}
+.bar-labels span:nth-child(1){flex:2.5}.bar-labels span:nth-child(2){flex:1.5}.bar-labels span:nth-child(3){flex:5}
+.detail{list-style:none;margin:0;padding:0;font:400 .92rem/1.5 var(--sans)}
+.detail li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.detail b{font-weight:600;color:var(--c)}
+.summary{font:400 .92rem/1.6 var(--sans);margin:18px 0 0}
+
+/* myths */
+.mf{margin-top:36px;border-top:1px solid var(--line)}
+.mf article{display:grid;grid-template-columns:1fr 1.5fr;gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.mf p{margin:0}
+.tag{display:block;font:600 .85rem/1.4 var(--sans);margin-bottom:4px}
+.myth .tag{color:var(--bad)}
+.fact .tag{color:var(--ok)}
+.myth p{color:var(--head);font-size:1.12rem}
+
+/* actions */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.steps li{padding:22px 0 22px 28px;border-top:1px solid var(--line);position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:34px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.steps strong{display:block;color:var(--head);font-weight:500;font-size:1.12rem;margin-bottom:4px}
+.steps p{margin:0}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px}
+footer p{font:400 .85rem/1.7 var(--sans);max-width:78ch;margin:0}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero{padding:72px 0 64px}
+  .row{grid-template-columns:1fr;gap:8px}
+  .split,.risk,.checker,.mf article,.steps{grid-template-columns:1fr}
+  .split{gap:36px}
+  .controls{border-right:0;border-bottom:1px solid var(--line)}
+  .checker>div{padding:26px 22px}
+  .nav .wrap{gap:12px}
+  .brand{font-size:1rem}
+}
+@media (max-width:520px){.brand{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Cholesterol, explained</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#basics">The basics</a></li>
+        <li><a href="#plaque">Plaque and risk</a></li>
+        <li><a href="#checker">Ratio checker</a></li>
+        <li><a href="#myths">Myths and facts</a></li>
+        <li><a href="#actions">What to do</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>Cholesterol isn’t the enemy. Too much of the wrong kind, for too long, is.</h1>
+      <p class="lede">Your body makes cholesterol because it needs it. Problems start when the balance tips and the excess settles into artery walls. Here is how that works, and what you can do about it.</p>
+      <div class="actions">
+        <a class="btn primary" href="#checker">Check your ratio</a>
+        <a class="btn ghost" href="#basics">Start with the basics</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="basics">
+    <div class="wrap">
+      <h2>What cholesterol is, and the three numbers on your lab report</h2>
+      <div class="measure">
+        <p>Cholesterol is a waxy, fat-like substance. Your liver makes most of what you have, and the rest comes from animal foods. Every cell membrane uses it, and your body builds hormones, vitamin D, and bile acids from it.</p>
+        <p>Because fat and water don’t mix, cholesterol travels through your blood inside carriers called lipoproteins. The type of carrier matters more than the cholesterol itself.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="name">LDL<small>Low-density lipoprotein</small></div>
+          <p>The main carrier that delivers cholesterol to tissues. When there is more LDL than the body needs, particles slip into artery walls and start the process that builds plaque. This is why LDL is often called “bad” cholesterol, and why it is the number most treatments aim to lower.</p>
+          <div class="ranges"><b>Under 100</b> optimal<br><b>100–129</b> near optimal<br><b>130–159</b> borderline high<br><b>160+</b> high</div>
+        </div>
+        <div class="row">
+          <div class="name">HDL<small>High-density lipoprotein</small></div>
+          <p>Collects surplus cholesterol and returns it to the liver for disposal. Higher HDL is generally linked with lower heart risk, but it is a marker of good habits more than a target to chase. Raising HDL with medication has not reliably prevented heart attacks.</p>
+          <div class="ranges"><b>Under 40</b> low<br><b>40–59</b> acceptable<br><b>60+</b> protective</div>
+        </div>
+        <div class="row">
+          <div class="name">Triglycerides<small>Stored fat in the blood</small></div>
+          <p>Not cholesterol, but a blood fat measured on the same test. Your body turns unused calories into triglycerides, especially from sugar, refined carbohydrates, and alcohol. High levels often travel with low HDL, excess weight, and diabetes.</p>
+          <div class="ranges"><b>Under 150</b> normal<br><b>150–199</b> borderline high<br><b>200–499</b> high<br><b>500+</b> very high</div>
+        </div>
+      </div>
+      <p class="note">Ranges are general guidance for adults in mg/dL (US units). Divide by 38.67 for cholesterol in mmol/L, or by 88.57 for triglycerides. Your own targets depend on your overall risk, so ask your clinician what is right for you. Two other markers, non-HDL cholesterol and apolipoprotein B (apoB), count all the artery-clogging particles at once and are increasingly used alongside LDL.</p>
+    </div>
+  </section>
+
+  <section id="plaque">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>How plaque forms in your arteries</h2>
+          <p>Artery walls are lined with a thin layer of cells called the endothelium. When it is irritated by high blood pressure, smoking, or high blood sugar, LDL particles can pass through and become trapped underneath. Plaque builds up in stages, usually over decades and without symptoms.</p>
+          <ol class="stages">
+            <li><strong>Trapping.</strong> LDL particles lodge in the wall and are chemically altered by oxidation.</li>
+            <li><strong>Inflammation.</strong> Immune cells arrive to clean up, swallow the cholesterol, and turn into foam cells, forming a fatty streak.</li>
+            <li><strong>Growth.</strong> Fat, dead cells, and calcium accumulate under a fibrous cap. The artery narrows and stiffens.</li>
+            <li><strong>Rupture.</strong> If the cap tears, a clot forms within minutes. A clot in the heart causes a heart attack. In the brain, it causes a stroke.</li>
+          </ol>
+        </div>
+        <figure class="panel">
+          <div class="arteries">
+            <div>
+              <svg viewBox="0 0 140 140" role="img" aria-label="Cross-section of a healthy artery with a wide open center">
+                <circle cx="70" cy="70" r="62" fill="#4a4743"/>
+                <circle cx="70" cy="70" r="50" fill="#6b4f48"/>
+                <circle cx="70" cy="70" r="38" fill="#141413"/>
+              </svg>
+              <figcaption>Healthy artery</figcaption>
+            </div>
+            <div>
+              <svg viewBox="0 0 140 140" role="img" aria-label="Cross-section of an artery with plaque narrowing the center">
+                <circle cx="70" cy="70" r="62" fill="#4a4743"/>
+                <circle cx="70" cy="70" r="50" fill="#6b4f48"/>
+                <path d="M70 32a38 38 0 1 1-34 21c8 4 18 0 22 6 6 9 18 4 22 12 4 8 16 4 18 14A38 38 0 0 1 70 32z" fill="#d9a35a" opacity="0"/>
+                <circle cx="70" cy="70" r="46" fill="#d9a35a"/>
+                <ellipse cx="64" cy="74" rx="17" ry="13" fill="#141413"/>
+              </svg>
+              <figcaption>Narrowed by plaque</figcaption>
+            </div>
+          </div>
+          <figcaption class="cap-main">Simplified cross-sections. The dark center is where blood flows. As plaque grows, less blood gets through.</figcaption>
+        </figure>
+      </div>
+
+      <div class="risk">
+        <div class="panel">
+          <h3>Risk factors you can change</h3>
+          <ul>
+            <li>High LDL, from diet or medication gaps</li>
+            <li>Smoking and vaping nicotine</li>
+            <li>High blood pressure</li>
+            <li>Diabetes or prediabetes</li>
+            <li>Excess weight, especially around the waist</li>
+            <li>Low physical activity</li>
+            <li>Heavy alcohol use</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Risk factors you can’t change</h3>
+          <ul>
+            <li>Age: risk rises over time</li>
+            <li>Family history of early heart disease</li>
+            <li>Familial hypercholesterolemia, an inherited condition affecting roughly 1 in 250 people</li>
+            <li>High lipoprotein(a), a largely genetic marker</li>
+            <li>Chronic kidney disease</li>
+          </ul>
+          <p class="note" style="margin-bottom:0">Fixed risks make the changeable ones matter more, not less.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checker">
+    <div class="wrap">
+      <h2>Ratio and level checker</h2>
+      <p class="measure">Move the sliders to your total cholesterol and HDL from a recent lab report. The total-to-HDL ratio is one quick way to see how your two numbers balance.</p>
+      <div class="checker">
+        <div class="controls">
+          <div class="field">
+            <label for="total">Total cholesterol <output id="totalOut" for="total"><span></span></output></label>
+            <input type="range" id="total" min="100" max="320" step="1" value="190">
+            <div class="scale" aria-hidden="true"><span>100</span><span>320</span></div>
+          </div>
+          <div class="field">
+            <label for="hdl">HDL cholesterol <output id="hdlOut" for="hdl"><span></span></output></label>
+            <input type="range" id="hdl" min="20" max="100" step="1" value="55">
+            <div class="scale" aria-hidden="true"><span>20</span><span>100</span></div>
+          </div>
+          <p class="note" style="margin-top:28px">Educational only. This tool doesn’t include LDL, triglycerides, blood pressure, age, or family history, which all matter for your actual risk.</p>
+        </div>
+        <div class="result" id="result" data-s="ok" aria-live="polite">
+          <div class="ratio-label">Total-to-HDL ratio</div>
+          <div class="ratio-value" id="ratio">3.5</div>
+          <span class="badge" id="ratioBadge">Optimal</span>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="track" aria-hidden="true"><div class="pin" id="pin"></div></div>
+          <div class="bar-labels num" aria-hidden="true"><span>Under 3.5</span><span>3.5–5</span><span>Above 5</span></div>
+          <ul class="detail">
+            <li data-s="ok" id="totalRow"><span>Total cholesterol</span><b id="totalStat">Desirable</b></li>
+            <li data-s="ok" id="hdlRow"><span>HDL</span><b id="hdlStat">Acceptable</b></li>
+          </ul>
+          <p class="summary" id="summary"></p>
+        </div>
+      </div>
+      <p class="note">Reference ranges used: total cholesterol under 200 desirable, 200–239 borderline high, 240 and above high. HDL under 40 low, 60 and above protective. Ratio under 3.5 optimal, 3.5 to 5 borderline, above 5 high. Values are in mg/dL.</p>
+    </div>
+  </section>
+
+  <section id="myths">
+    <div class="wrap">
+      <h2>Myths and facts</h2>
+      <p class="measure">Cholesterol advice has changed over the years, which is why so much of it is confusing. Here is where the evidence stands today.</p>
+      <div class="mf">
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>Eating eggs and shrimp is what raises your cholesterol.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>For most people, saturated and trans fats raise blood LDL more than the cholesterol in food does. Eggs in moderation fit many healthy diets. If you have diabetes or already have high LDL, ask your clinician how many to eat.</p></div>
+        </article>
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>All fat is bad for your heart.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>Swapping saturated fat (butter, fatty meats, full-fat dairy, palm and coconut oil) for unsaturated fat (olive oil, nuts, avocado, fish) lowers LDL. Many guidelines suggest keeping saturated fat under about 6% of daily calories.</p></div>
+        </article>
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>If you are slim and feel fine, your cholesterol must be fine.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>High cholesterol has no symptoms, and genetics play a large role. Only a blood test shows your numbers. Most adults should be checked every four to six years, and more often with risk factors.</p></div>
+        </article>
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>Cholesterol is a toxin your body would be better off without.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>Cholesterol is essential for life. The goal is a healthy level and balance, not zero.</p></div>
+        </article>
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>Fiber and exercise barely move the numbers.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>Soluble fiber from oats, beans, lentils, apples, and psyllium binds cholesterol in the gut, and 5 to 10 grams a day modestly lowers LDL. Regular aerobic exercise tends to lower triglycerides and nudge HDL up.</p></div>
+        </article>
+        <article>
+          <div class="myth"><span class="tag">Myth</span><p>Lifestyle changes alone always work, so medication is a failure.</p></div>
+          <div class="fact"><span class="tag">Fact</span><p>Lifestyle is the foundation, but genes strongly influence LDL. Statins and other medicines substantially reduce heart attacks and strokes in people at higher risk. Needing them is biology, not weakness.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <div class="wrap">
+      <h2>Practical steps for a healthier heart</h2>
+      <p class="measure">You don’t need to do everything at once. Small changes that you keep up do more than dramatic ones you abandon.</p>
+      <ul class="steps">
+        <li><strong>Get tested and know your numbers.</strong><p>A standard lipid panel takes one blood draw. Ask for your LDL, HDL, triglycerides, and non-HDL cholesterol, and repeat as often as your clinician advises.</p></li>
+        <li><strong>Shift the fats on your plate.</strong><p>Cook with olive or canola oil, eat fish twice a week, snack on nuts, and cut back on processed meats, pastries, and fried foods that contain trans fats.</p></li>
+        <li><strong>Add soluble fiber.</strong><p>Start the day with oatmeal, add beans or lentils to meals, and choose whole fruit and vegetables over juice.</p></li>
+        <li><strong>Move most days.</strong><p>Aim for about 150 minutes a week of brisk walking, cycling, or swimming. Any amount is better than none.</p></li>
+        <li><strong>Quit smoking and limit alcohol.</strong><p>Stopping smoking improves HDL and protects artery walls. Heavy drinking raises triglycerides and blood pressure.</p></li>
+        <li><strong>Manage weight, blood pressure, and blood sugar.</strong><p>Losing even 5 to 10 percent of body weight, if you carry extra, can lower LDL and triglycerides and raise HDL.</p></li>
+        <li><strong>Learn your family history.</strong><p>A parent or sibling with early heart disease, or very high cholesterol, is a reason to screen earlier and ask about inherited conditions.</p></li>
+        <li><strong>Ask about medication if you’re at higher risk.</strong><p>If you have diabetes, existing heart disease, an LDL of 190 or more, or a high overall risk score, discuss statins and take them as prescribed.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--head);font-weight:500">Medical disclaimer.</strong> This website is for general education and does not provide medical advice, diagnosis, or treatment. It is not a substitute for care from a qualified health professional. Always talk with your doctor about your own cholesterol, risks, and treatment, and seek emergency care right away for symptoms such as chest pain, shortness of breath, or signs of a stroke.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var total=$('total'),hdl=$('hdl');
+  function setS(el,s){el.setAttribute('data-s',s)}
+  function update(){
+    var t=+total.value,h=+hdl.value,r=t/h;
+    $('totalOut').innerHTML=t+'<span>mg/dL</span>';
+    $('hdlOut').innerHTML=h+'<span>mg/dL</span>';
+    total.setAttribute('aria-valuetext',t+' milligrams per deciliter');
+    hdl.setAttribute('aria-valuetext',h+' milligrams per deciliter');
+
+    var rs=r<3.5?'ok':(r<=5?'warn':'bad');
+    var rl={ok:'Optimal',warn:'Borderline',bad:'High'}[rs];
+    $('ratio').textContent=r.toFixed(1);
+    $('ratioBadge').textContent=rl;
+    setS($('result'),rs);
+    $('pin').style.left=(Math.min(Math.max((r-1)/9,0),1)*100)+'%';
+
+    var ts=t<200?'ok':(t<240?'warn':'bad');
+    var tl={ok:'Desirable',warn:'Borderline high',bad:'High'}[ts];
+    $('totalStat').textContent=tl;setS($('totalRow'),ts);
+
+    var hs=h<40?'bad':(h<60?'warn':'ok');
+    var hl={bad:'Low',warn:'Acceptable',ok:'Protective'}[hs];
+    $('hdlStat').textContent=hl;setS($('hdlRow'),hs);
+
+    var msg={
+      ok:'Your total and HDL are well balanced. Keep up the habits that got you here, and keep getting regular checkups.',
+      warn:'Your ratio is in the middle range. Diet, activity, and weight changes can often shift it. Ask your clinician how it fits with your LDL and other risks.',
+      bad:'A ratio this high means a lot of non-HDL cholesterol relative to protective HDL. It’s worth discussing with a clinician soon, along with a full lipid panel.'
+    };
+    $('summary').textContent=msg[rs];
+  }
+  total.addEventListener('input',update);
+  hdl.addEventListener('input',update);
+  update();
+})();
+</script>
+</body>
+</html>
