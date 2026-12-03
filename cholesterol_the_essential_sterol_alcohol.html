@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholesterol: The Essential Sterol Alcohol</title>
+<meta name="description" content="A biochemical and physiological guide to cholesterol as a sterol—an organic lipid alcohol that shapes cell membranes, hormones, and human metabolism.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141413; --surface:#30302e; --primary:#c96442; --link:#d97757;
+  --text:#b0aea5; --head:#faf9f5; --line:rgba(255,255,255,.08);
+  --ok:#8fbf8a; --warn:#e3b45f; --bad:#e8786a;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--head);font-weight:500;line-height:1.2;margin:0}
+p{margin:0 0 1.1em}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{color:var(--head)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--head);padding:8px 14px;border-radius:8px;font-family:var(--sans);z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.measure{max-width:66ch}
+.mono{font-family:var(--mono)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(20,20,19,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:60px}
+.brand{font-family:var(--serif);color:var(--head);font-size:1.1rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;padding:8px 12px;border-radius:8px;font:500 .9rem/1 var(--sans);color:var(--text);text-decoration:none;white-space:nowrap}
+.nav ul a:hover{color:var(--head);background:rgba(255,255,255,.05)}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.75rem,3.4vw,2.35rem);margin-bottom:20px}
+section h3{font-size:1.2rem;margin-bottom:8px}
+.lede{font-size:1.2rem;color:#c9c7bd}
+.btn{display:inline-block;font:600 .95rem/1 var(--sans);padding:14px 22px;border-radius:999px;text-decoration:none;transition:background .2s,border-color .2s}
+.btn.primary{background:var(--primary);color:var(--bg)}
+.btn.primary:hover{background:var(--link);color:var(--bg)}
+.btn.ghost{color:var(--head);border:1px solid rgba(255,255,255,.2)}
+.btn.ghost:hover{border-color:var(--link);color:var(--head)}
+
+/* hero */
+.hero{padding:112px 0 96px;border-top:0}
+.eyebrow{font:500 .85rem/1.4 var(--mono);color:var(--link);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,5.8vw,4rem);letter-spacing:-.015em;max-width:17em;margin-bottom:28px}
+.hero .lede{max-width:48ch;margin-bottom:36px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* chemistry rows */
+.rows{margin-top:36px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(180px,1fr) 2.3fr minmax(190px,1fr);gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row p{margin:0}
+.row .name{font-family:var(--serif);color:var(--head);font-size:1.25rem;line-height:1.3}
+.row .name small{display:block;font:400 .85rem/1.5 var(--sans);color:var(--text);margin-top:4px}
+.specs{font-family:var(--mono);font-size:.82rem;line-height:1.9;color:var(--text)}
+.specs b{font-weight:500;color:var(--head)}
+.note{font:400 .9rem/1.6 var(--sans);margin-top:20px;max-width:72ch}
+
+/* interactive molecule explorer */
+.explorer{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:20px 28px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.14)}
+.tab-btn{appearance:none;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text);font:500 .9rem/1 var(--sans);padding:11px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:var(--head);border-color:rgba(255,255,255,.32)}
+.tab-btn[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--bg);font-weight:600}
+.explorer-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+.mol-stage{padding:36px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mol-stage svg{width:100%;max-width:440px;height:auto;display:block}
+.mol-caption{font:400 .82rem/1.5 var(--mono);color:var(--text);margin-top:16px;text-align:center}
+.mol-info{padding:36px;display:flex;flex-direction:column;justify-content:center}
+.part-tag{display:inline-block;font:500 .8rem/1 var(--mono);color:var(--link);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.mol-info h3{font-size:1.45rem;margin-bottom:14px}
+.prop-list{list-style:none;margin:18px 0 0;padding:0;font:400 .9rem/1.5 var(--sans)}
+.prop-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.prop-list span{color:var(--text)}
+.prop-list b{font-family:var(--mono);font-weight:500;color:var(--head);text-align:right}
+
+/* svg domain states */
+.dom{transition:opacity .25s ease, filter .25s ease}
+.explorer[data-active="hydroxyl"] .dom-rings,
+.explorer[data-active="hydroxyl"] .dom-tail{opacity:.25}
+.explorer[data-active="rings"] .dom-oh,
+.explorer[data-active="rings"] .dom-tail{opacity:.25}
+.explorer[data-active="tail"] .dom-oh,
+.explorer[data-active="tail"] .dom-rings{opacity:.25}
+
+/* biological functions */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.panel .badge-mono{display:inline-block;font:500 .78rem/1 var(--mono);color:var(--link);background:rgba(217,119,87,.12);padding:6px 10px;border-radius:6px;margin-bottom:14px}
+.panel h3{font-size:1.22rem;margin-bottom:10px}
+.panel p{margin:0;font-size:.98rem}
+
+/* medical & physiological context */
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;margin-top:28px}
+.stages{margin:24px 0 0;padding-left:0;list-style:none;border-left:2px solid var(--primary)}
+.stages li{padding:0 0 18px 20px}
+.stages li:last-child{padding-bottom:0}
+.stages strong{color:var(--head);font-weight:500}
+.lipids{display:flex;flex-direction:column;gap:16px}
+.lipid-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.lipid-card h3{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15rem;margin-bottom:8px}
+.lipid-card h3 span{font:400 .8rem/1 var(--mono);color:var(--link)}
+.lipid-card p{margin:0;font-size:.96rem}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px}
+footer p{font:400 .85rem/1.7 var(--sans);max-width:78ch;margin:0}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero{padding:72px 0 64px}
+  .row,.explorer-grid,.cards-grid,.split{grid-template-columns:1fr}
+  .row{gap:8px}
+  .mol-stage{border-right:0;border-bottom:1px solid var(--line);padding:26px 20px}
+  .mol-info{padding:26px 22px}
+  .nav .wrap{gap:12px}
+  .brand{font-size:1rem}
+}
+@media (max-width:520px){.brand{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Cholesterol, the sterol</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#chemistry">Chemical identity</a></li>
+        <li><a href="#explorer">Molecular explorer</a></li>
+        <li><a href="#functions">Biological roles</a></li>
+        <li><a href="#physiology">Physiological transport</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow">C₂₇H₄₆O · IUPAC Sterol Alcohol</div>
+      <h1>Chemically speaking, cholesterol is an alcohol.</h1>
+      <p class="lede">Not the ethanol in a glass—in organic chemistry, any molecule carrying a hydroxyl (–OH) group on a carbon skeleton is an alcohol. Cholesterol is a waxy, 27-carbon lipid alcohol known as a sterol, built to stiffen animal cell membranes and anchor vital biochemistry.</p>
+      <div class="actions">
+        <a class="btn primary" href="#explorer">Explore the molecule</a>
+        <a class="btn ghost" href="#chemistry">Read the chemistry</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="chemistry">
+    <div class="wrap">
+      <h2>Why cholesterol is classified as an alcohol</h2>
+      <div class="measure">
+        <p>The name <em>cholesterol</em> encodes its chemical lineage: <em>chole-</em> (Greek for bile, where it was first isolated in 1769), <em>stereos</em> (solid), and the suffix <strong>-ol</strong>, the universal IUPAC ending for an alcohol.</p>
+        <p>Unlike small, water-soluble alcohols such as ethanol (<span class="mono">C₂H₅OH</span>), cholesterol pairs a single polar hydroxyl group with a massive, rigid hydrocarbon framework. That single –OH group makes it a secondary alcohol—and turns the entire molecule into an amphipathic building block.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="name">Sterol classification<small>Steroid + Alcohol</small></div>
+          <p>Sterols are a subgroup of steroids defined by a hydroxyl group attached at carbon-3 (C3) of the steroid ring system. Cholesterol is the primary sterol synthesized by animals; plants build structurally similar phytosterols, and fungi build ergosterol.</p>
+          <div class="specs"><b>Formula</b> C₂₇H₄₆O<br><b>Molar mass</b> 386.65 g/mol<br><b>Functional group</b> –OH at C3</div>
+        </div>
+        <div class="row">
+          <div class="name">Amphipathic polarity<small>Dual solubility behavior</small></div>
+          <p>Because its lone hydroxyl group can form hydrogen bonds with water while its four fused rings and hydrocarbon tail repel water, cholesterol is amphipathic. In water, it cannot dissolve freely; instead, it orients itself at lipid-water interfaces.</p>
+          <div class="specs"><b>Head group</b> Polar (hydrophilic)<br><b>Ring &amp; tail</b> Nonpolar (lipophilic)<br><b>Water solubility</b> ~0.095 mg/L</div>
+        </div>
+        <div class="row">
+          <div class="name">Esterification site<small>Free vs. esterified sterol</small></div>
+          <p>The reactive –OH group at C3 allows enzymes to attach a long-chain fatty acid, forming a <strong>cholesteryl ester</strong>. Removing the polar hydroxyl group makes the molecule completely hydrophobic, packing it tightly for storage inside cells or transport inside lipoproteins.</p>
+          <div class="specs"><b>Free form</b> Membrane-active<br><b>Esterified form</b> Core storage<br><b>Linkage</b> Ester bond at C3</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer">
+    <div class="wrap">
+      <h2>Molecular structure &amp; property explorer</h2>
+      <p class="measure">Cholesterol’s biological power comes from how three distinct chemical regions work together. Select a domain below to inspect its structure and physical behavior.</p>
+
+      <div class="explorer" id="molExplorer" data-active="hydroxyl">
+        <div class="tabs" role="tablist" aria-label="Cholesterol molecular domains">
+          <button class="tab-btn" role="tab" id="tab-hydroxyl" aria-selected="true" aria-controls="panel-info" data-domain="hydroxyl">1. Hydroxyl Group (–OH)</button>
+          <button class="tab-btn" role="tab" id="tab-rings" aria-selected="false" aria-controls="panel-info" data-domain="rings">2. Steroid Ring System</button>
+          <button class="tab-btn" role="tab" id="tab-tail" aria-selected="false" aria-controls="panel-info" data-domain="tail">3. Hydrocarbon Tail</button>
+        </div>
+
+        <div class="explorer-grid">
+          <div class="mol-stage">
+            <svg viewBox="0 0 460 240" role="img" aria-label="Skeletal diagram of cholesterol highlighting the hydroxyl group, four-ring steroid nucleus, and hydrocarbon tail">
+              <g class="dom dom-oh">
+                <circle cx="52" cy="176" r="26" fill="rgba(201,100,66,0.18)" stroke="#c96442" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="66" y1="168" x2="92" y2="154" stroke="#d97757" stroke-width="3" stroke-linecap="round"/>
+                <text x="24" y="182" fill="#faf9f5" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">HO</text>
+                <text x="32" y="216" fill="#d97757" font-family="JetBrains Mono, monospace" font-size="11">C3 Polar Alcohol</text>
+              </g>
+              <g class="dom dom-rings" stroke="#faf9f5" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <polygon points="92,154 92,118 123,100 154,118 154,154 123,172"/>
+                <polygon points="154,154 154,118 185,100 216,118 216,154 185,172"/>
+                <line x1="160" y1="158" x2="184" y2="165" stroke="#d97757" stroke-width="2"/>
+                <polygon points="185,100 185,64 216,46 247,64 247,100 216,118"/>
+                <polygon points="247,100 247,64 281,53 302,82 281,111"/>
+                <line x1="154" y1="118" x2="154" y2="92" stroke="#b0aea5" stroke-width="2"/>
+                <line x1="247" y1="64" x2="247" y2="38" stroke="#b0aea5" stroke-width="2"/>
+                <g stroke="none" fill="#b0aea5" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+                  <text x="123" y="140">A</text>
+                  <text x="185" y="140">B</text>
+                  <text x="216" y="86">C</text>
+                  <text x="273" y="86">D</text>
+                </g>
+              </g>
+              <g class="dom dom-tail" stroke="#faf9f5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="296" y="18" width="146" height="84" rx="12" fill="rgba(201,100,66,0.12)" stroke="#c96442" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <polyline points="281,53 308,36 334,52 360,36 386,52 412,36 432,48"/>
+                <line x1="308" y1="36" x2="308" y2="62" stroke="#d97757" stroke-width="2.2"/>
+                <line x1="412" y1="36" x2="412" y2="62" stroke="#d97757" stroke-width="2.2"/>
+                <text x="369" y="88" stroke="none" fill="#d97757" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">C17 Branched Tail</text>
+              </g>
+            </svg>
+            <div class="mol-caption">Simplified skeletal formula of cholesterol (cholest-5-en-3β-ol)</div>
+          </div>
+
+          <div class="mol-info" id="panel-info" role="tabpanel" aria-live="polite">
+            <span class="part-tag" id="domTag">Domain 01 · Polar Head</span>
+            <h3 id="domTitle">The C3 Hydroxyl Group (–OH)</h3>
+            <p id="domDesc">Attached to carbon-3 of Ring A, this single alcohol functional group gives cholesterol its polarity. In a cell membrane, the –OH group anchors at the aqueous surface by hydrogen-bonding with water and phospholipid head groups.</p>
+            <ul class="prop-list" id="domProps">
+              <li><span>Chemical behavior</span><b>Hydrophilic / Polar</b></li>
+              <li><span>Primary interaction</span><b>Hydrogen bonding</b></li>
+              <li><span>Metabolic reactivity</span><b>Esterification site</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="functions">
+    <div class="wrap">
+      <h2>Structural &amp; biological functions</h2>
+      <p class="measure">Because no plant or bacterial molecule replicates its exact flat, rigid geometry, animals rely on cholesterol both as a physical membrane stabilizer and as a chemical starting material.</p>
+
+      <div class="cards-grid">
+        <div class="panel">
+          <span class="badge-mono">Biophysics</span>
+          <h3>Membrane fluidity buffer</h3>
+          <p>Inserted between flexible phospholipid tails, cholesterol’s rigid steroid rings prevent membranes from becoming overly fluid in heat and stop fatty acid chains from packing into a stiff crystal in the cold—maintaining a stable liquid-ordered state.</p>
+        </div>
+        <div class="panel">
+          <span class="badge-mono">Endocrinology</span>
+          <h3>Steroid hormone precursor</h3>
+          <p>Enzymes cleave and oxidize cholesterol’s side chain to synthesize all five classes of steroid hormones: cortisol, aldosterone, progesterone, estrogens, and testosterone—chemical messengers that regulate stress, salt balance, and reproduction.</p>
+        </div>
+        <div class="panel">
+          <span class="badge-mono">Digestion &amp; Synthesis</span>
+          <h3>Bile acids &amp; Vitamin D</h3>
+          <p>In the liver, cholesterol is hydroxylated into amphipathic bile acids that emulsify dietary fats in the gut. In the skin, UV-B light breaks open Ring B of its precursor (7-dehydrocholesterol) to produce Vitamin D₃.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="physiology">
+    <div class="wrap">
+      <h2>Medical &amp; physiological context</h2>
+      <div class="split">
+        <div>
+          <p>Cholesterol’s chemistry directly explains its behavior in medicine. Because a sterol alcohol is virtually insoluble in water-based blood plasma, the body cannot transport it freely. Instead, the liver and intestines package free cholesterol and cholesteryl esters inside spherical protein-lipid shells called <strong>lipoproteins</strong>.</p>
+          <ol class="stages">
+            <li><strong>Amphipathic shell.</strong> Free cholesterol sits on the outer monolayer of a lipoprotein alongside phospholipids, with its –OH group facing the watery bloodstream.</li>
+            <li><strong>Hydrophobic core.</strong> Esterified cholesterol—stripped of its polar alcohol group—packs tightly inside the oily center alongside triglycerides.</li>
+            <li><strong>Arterial accumulation.</strong> When apolipoprotein B particles (such as LDL) remain elevated in circulation, they can cross the arterial endothelium, oxidize, and trigger the inflammatory cascade that builds atherosclerotic plaque.</li>
+          </ol>
+        </div>
+
+        <div class="lipids">
+          <div class="lipid-card">
+            <h3>LDL <span>Low-Density Lipoprotein</span></h3>
+            <p>Delivers esterified cholesterol from the liver to peripheral tissues for membrane repair and hormone synthesis. Excess circulating LDL particles are the primary driver of arterial plaque buildup.</p>
+          </div>
+          <div class="lipid-card">
+            <h3>HDL <span>High-Density Lipoprotein</span></h3>
+            <p>Absorbs excess free cholesterol from cell membranes via its surface –OH orientation, esterifies it via the enzyme LCAT, and returns it to the liver for excretion as bile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--head);font-weight:500">Educational &amp; medical note.</strong> This page is intended for biochemical and general health education and does not constitute medical advice, diagnosis, or treatment. Consult a qualified healthcare professional regarding personal lipid panels, cardiovascular risk, or clinical care.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var data = {
+    hydroxyl: {
+      tag: 'Domain 01 · Polar Head',
+      title: 'The C3 Hydroxyl Group (–OH)',
+      desc: 'Attached to carbon-3 of Ring A, this single alcohol functional group gives cholesterol its polarity. In a cell membrane, the –OH group anchors at the aqueous surface by hydrogen-bonding with water and phospholipid head groups.',
+      props: [
+        ['Chemical behavior', 'Hydrophilic / Polar'],
+        ['Primary interaction', 'Hydrogen bonding'],
+        ['Metabolic reactivity', 'Esterification site']
+      ]
+    },
+    rings: {
+      tag: 'Domain 02 · Steroid Nucleus',
+      title: 'Four-Ring Hydrocarbon System',
+      desc: 'Three six-membered rings (A, B, C) and one five-membered ring (D) form a flat, inflexible planar core. Two angular methyl groups jut out from one face, allowing the rings to pack snugly against saturated fatty acid chains and restrict excessive membrane motion.',
+      props: [
+        ['Chemical behavior', 'Hydrophobic / Rigid'],
+        ['Geometry', 'Planar tetracyclic core'],
+        ['Biophysical role', 'Reduces membrane permeability']
+      ]
+    },
+    tail: {
+      tag: 'Domain 03 · Aliphatic Side Chain',
+      title: 'Branched Isooctyl Hydrocarbon Tail',
+      desc: 'Extending from carbon-17 of Ring D, this flexible 8-carbon aliphatic chain reaches deep into the hydrophobic interior of lipid bilayers, mingling with phospholipid tails and preventing them from crystallizing at low temperatures.',
+      props: [
+        ['Chemical behavior', 'Hydrophobic / Flexible'],
+        ['Composition', '8-carbon branched chain'],
+        ['Biophysical role', 'Prevents lipid crystallization']
+      ]
+    }
+  };
+
+  var explorer = document.getElementById('molExplorer');
+  var tabs = explorer.querySelectorAll('.tab-btn');
+  var tagEl = document.getElementById('domTag');
+  var titleEl = document.getElementById('domTitle');
+  var descEl = document.getElementById('domDesc');
+  var propsEl = document.getElementById('domProps');
+
+  function selectDomain(key){
+    var item = data[key];
+    if(!item) return;
+    explorer.setAttribute('data-active', key);
+    tabs.forEach(function(btn){
+      btn.setAttribute('aria-selected', btn.getAttribute('data-domain') === key ? 'true' : 'false');
+    });
+    tagEl.textContent = item.tag;
+    titleEl.textContent = item.title;
+    descEl.textContent = item.desc;
+    propsEl.innerHTML = item.props.map(function(row){
+      return '<li><span>' + row[0] + '</span><b>' + row[1] + '</b></li>';
+    }).join('');
+  }
+
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectDomain(btn.getAttribute('data-domain'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
